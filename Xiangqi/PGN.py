@@ -123,7 +123,7 @@ class PGN(FEN):
 
         return sx,sy,tx,ty
 
-    def is_capture(self,sx,sy,tx,ty)    
+    def is_capture(self,sx,sy,tx,ty) :   
         
         mover = self.board[sy][sx]
         target = self.board[ty][tx]
