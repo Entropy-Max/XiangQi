@@ -123,6 +123,17 @@ class PGN(FEN):
 
         return sx,sy,tx,ty
 
+    def is_capture(self,sx,sy,tx,ty)    
+        
+        mover = self.board[sy][sx]
+        target = self.board[ty][tx]
+
+        if mover == ".":
+            return f'**{self.turn_red}**no piece**'
+
+        if target != ".":
+            return True
+         
 
     def _apply_move(self, sx,sy,tx,ty):
 
