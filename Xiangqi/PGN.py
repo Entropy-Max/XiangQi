@@ -136,7 +136,19 @@ class PGN(FEN):
         if target != ".":
             return True
          
+    def is_check(self,move) :   
 
+        sx,sy,tx,ty = self._parse_move(self,move)
+     
+        mover = self.board[sy][sx]
+        target = self.board[ty][tx]
+
+        if mover == ".":
+            return f'**{self.turn_red}**no piece**'
+
+        if target.upper()  == "K":
+            return True
+         
     def _apply_move(self, sx,sy,tx,ty):
 
         piece = self.board[sy][sx]
