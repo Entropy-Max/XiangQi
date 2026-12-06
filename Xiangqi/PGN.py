@@ -242,7 +242,6 @@ class PGN(FEN):
         except Exception as e:
             print(e)
             self.turn_red = not self.turn_red
-            continue
 
         return out_text,fen
              
