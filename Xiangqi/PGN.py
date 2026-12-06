@@ -148,6 +148,8 @@ class PGN(FEN):
 
         if target.upper()  == "K":
             return True
+        else:
+            return False 
          
     def _apply_move(self, sx,sy,tx,ty):
 
