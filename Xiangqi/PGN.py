@@ -213,15 +213,33 @@ class PGN(FEN):
                     direction = "进" if ty > sy else "退"
                 out_text = f"{name}{start_file}{direction}{end_file}"
 
-    def moves_etc(self):
+        # Update board
+        self.board[sy][sx] = "."
+        self.board[ty][tx] = piece
+
+        self._from_matrix()
+     
+        if self.turn_red:
+            self.fen = self.fen + ' b'
+        else:
+            self.fen = self.fen + ' w'
+
+        # Alternate side
+        self.turn_red = not self.turn_red
+
+        return out_text,fen
+
+
+    def apply_moves(self):
 
         self.movesCHN = []
 
         for mv in self.moves:
             try:
                 sx,sy,tx,ty = self._parse_move(self,mv)
-                out_text = self._apply_move(sx,sy,tx,ty)
+                out_text,fen = self._apply_move(sx,sy,tx,ty)
                 self.movesCHN.append(out_text)
+                self.fens.append(fen)
 
             except Exception as e:
                 print(e)
