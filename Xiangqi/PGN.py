@@ -229,7 +229,21 @@ class PGN(FEN):
 
         return out_text, self.fen
 
+    def apply_move(self,move):
 
+        self.movesCHN = []
+
+        try:
+            sx,sy,tx,ty = self._parse_move(self,move)
+            out_text,fen = self._apply_move(sx,sy,tx,ty)
+
+        except Exception as e:
+            print(e)
+            self.turn_red = not self.turn_red
+            continue
+
+        return out_text,fen
+             
     def apply_moves(self):
 
         self.movesCHN = []
