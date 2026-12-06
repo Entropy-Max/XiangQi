@@ -92,7 +92,7 @@ class PGN(FEN):
         self.movesCHN=[]
         self.piece_counts = {}
         self.piece_moves = {}
-        # self.moves_etc()
+        # self.apply_moves()
 
     # UCI moves
 
@@ -227,7 +227,7 @@ class PGN(FEN):
         # Alternate side
         self.turn_red = not self.turn_red
 
-        return out_text,fen
+        return out_text, self.fen
 
 
     def apply_moves(self):
