@@ -151,7 +151,7 @@ class PGN(FEN):
         else:
             return False 
 
-    def any_threat(legal_moves):
+    def any_threat(self,legal_moves):
         
         for each in legal_moves:
             captured = self.is_capture(each)
