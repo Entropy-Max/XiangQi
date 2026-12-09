@@ -19,6 +19,17 @@ def _value_to_color(v, vmax):
         b = int(255)
     return (r, g, b)
 
+def flip_turn(fen_string):
+    results= fen_string.split (' ')
+    fen_string=results[0]
+    turn=results[1]
+    if turn=='w':
+        turn='b'
+    elif turn=='b':
+        turn='w'
+
+    return fen_string+' ' +turn
+    
 class FEN:
     def __init__(self, fen):
 
@@ -145,17 +156,6 @@ class FEN:
              return 28 + int(um + om >= 4)
         else:
             return 30 + int(um + om >= 4)
-
-    def flip_turn(fen_string):
-        results= fen_string.split (' ')
-        fen_string=results[0]
-        turn=results[1]
-        if turn=='w':
-            turn='b'
-        elif turn=='b':
-            turn='w'
-
-        return fen_string+' ' +turn
         
     def flip_lr(self):
 
