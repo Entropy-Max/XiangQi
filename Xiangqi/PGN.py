@@ -151,23 +151,12 @@ class PGN(FEN):
         else:
             return False 
 
-    def any_threat(fen_string,legal_moves):
+    def any_threat(legal_moves):
         
-        results= fen_string.split (' ')
-        fen_string=results[0]
-        turn=results[1]
-        if turn=='w':
-            turn='b'
-        elif turn=='b':
-            turn='w'
-
-        threat_fen=FEN(fen_string+' ' +turn)
-
         for each in legal_moves:
             captured = self.is_capture(each)
             checked = self.is_check(each)
-            out, out_fen = mo.apply_move(each)
-            if captured or checked: print(out,captured or "",checked or "")
+            if captured or checked: print(each,captured or "",checked or "")
   
          
     def _apply_move(self, sx,sy,tx,ty):
