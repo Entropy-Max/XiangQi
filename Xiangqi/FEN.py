@@ -382,7 +382,7 @@ class FEN:
                 while inside(rr, cc):
                     add(rr, cc)
 
-                    if board[rr][cc] != '.':
+                    if self.board[rr][cc] != '.':
                         break
 
                     rr += dr
@@ -394,7 +394,7 @@ class FEN:
             for dr, dc in [(1,0), (-1,0), (0,1), (0,-1)]:
                 rr, cc = r + dr, c + dc
 
-                while inside(rr, cc) and board[rr][cc] == '.':
+                while inside(rr, cc) and self.board[rr][cc] == '.':
                     add(rr, cc)
                     rr += dr
                     cc += dc
@@ -405,7 +405,7 @@ class FEN:
                     cc += dc
 
                     while inside(rr, cc):
-                        if board[rr][cc] != '.':
+                        if self.board[rr][cc] != '.':
                             add(rr, cc)
                             break
 
@@ -424,7 +424,7 @@ class FEN:
             for dr, dc, lr, lc in moves:
                 leg_r, leg_c = r + lr, c + lc
 
-                if inside(leg_r, leg_c) and board[leg_r][leg_c] == '.':
+                if inside(leg_r, leg_c) and self.board[leg_r][leg_c] == '.':
                     add(r + dr, c + dc)
 
         elif kind == 'B':
@@ -439,7 +439,7 @@ class FEN:
                 if not color and rr > 4:
                     continue
 
-                if inside(rr, cc) and board[er][ec] == '.':
+                if inside(rr, cc) and self.board[er][ec] == '.':
                     add(rr, cc)
 
         elif kind == 'A':
