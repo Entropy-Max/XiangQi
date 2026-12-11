@@ -511,7 +511,7 @@ class FEN:
 
         return protection
 
-def find_protected_by(board):
+def find_protected_by(self):
 
     protection = {}
 
