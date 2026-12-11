@@ -492,7 +492,7 @@ class FEN:
                 if piece == '.':
                     continue
 
-                attacked = _get_attacking_squares(r, c)
+                attacked = self._get_attacking_squares(r, c)
 
                 protected = []
 
