@@ -480,7 +480,7 @@ class FEN:
         return attacked
 
 
-    def find_protection(self):
+    def find_protecting(self):
 
         protection = {}
 
@@ -510,4 +510,43 @@ class FEN:
                     protection[(r, c, piece)] = protected
 
         return protection
+
+def find_protected_by(board):
+
+    protection = {}
+
+    for r in range(10):
+        for c in range(9):
+
+            piece = self.board[r][c]
+
+            if piece == '.':
+                continue
+
+            # Find pieces that protect this piece
+            protection[(r, c, piece)] = []
+
+            for rr in range(10):
+                for cc in range(9):
+
+                    defender = self.board[rr][cc]
+
+                    if defender == '.':
+                        continue
+
+                    # Only consider friendly pieces
+                    if defender.isupper() != piece.isupper():
+                        continue
+
+                    # Check whether defender attacks target
+                    attacked = _get_attacking_squares(
+                        rr, cc
+                    )
+
+                    if (r, c) in attacked:
+                        protection[(r, c, piece)].append(
+                            (rr, cc, defender)
+                        )
+
+    return protection
 
