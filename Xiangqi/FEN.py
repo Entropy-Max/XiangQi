@@ -511,42 +511,42 @@ class FEN:
 
         return protection
 
-def find_protected_by(self):
+    def find_protected_by(self):
 
-    protection = {}
+        protection = {}
 
-    for r in range(10):
-        for c in range(9):
+        for r in range(10):
+            for c in range(9):
 
-            piece = self.board[r][c]
+                piece = self.board[r][c]
 
-            if piece == '.':
-                continue
+                if piece == '.':
+                    continue
 
-            # Find pieces that protect this piece
-            protection[(r, c, piece)] = []
+                # Find pieces that protect this piece
+                protection[(r, c, piece)] = []
 
-            for rr in range(10):
-                for cc in range(9):
+                for rr in range(10):
+                    for cc in range(9):
 
-                    defender = self.board[rr][cc]
+                        defender = self.board[rr][cc]
 
-                    if defender == '.':
-                        continue
+                        if defender == '.':
+                            continue
 
-                    # Only consider friendly pieces
-                    if defender.isupper() != piece.isupper():
-                        continue
+                        # Only consider friendly pieces
+                        if defender.isupper() != piece.isupper():
+                            continue
 
-                    # Check whether defender attacks target
-                    attacked = _get_attacking_squares(
-                        rr, cc
-                    )
-
-                    if (r, c) in attacked:
-                        protection[(r, c, piece)].append(
-                            (rr, cc, defender)
+                        # Check whether defender attacks target
+                        attacked = _get_attacking_squares(
+                            rr, cc
                         )
 
-    return protection
+                        if (r, c) in attacked:
+                            protection[(r, c, piece)].append(
+                                (rr, cc, defender)
+                            )
+
+        return protection
 
