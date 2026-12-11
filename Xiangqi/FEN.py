@@ -354,7 +354,7 @@ class FEN:
 
         display(new_img)      
 
-    def get_attacked_squares(self, r, c):
+    def _get_attacking_squares(self, r, c):
 
         piece = self.board[r][c]
 
@@ -480,19 +480,19 @@ class FEN:
         return attacked
 
 
-    def find_protection(board):
+    def find_protection(self):
 
         protection = {}
 
         for r in range(10):
             for c in range(9):
 
-                piece = board[r][c]
+                piece = self.board[r][c]
 
                 if piece == '.':
                     continue
 
-                attacked = get_attacked_squares(board, r, c)
+                attacked = _get_attacking_squares(r, c)
 
                 protected = []
 
