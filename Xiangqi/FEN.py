@@ -539,7 +539,7 @@ class FEN:
                             continue
 
                         # Check whether defender attacks target
-                        attacked = _get_attacking_squares(
+                        attacked = self._get_attacking_squares(
                             rr, cc
                         )
 
