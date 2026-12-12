@@ -354,7 +354,7 @@ class FEN:
 
         display(new_img)      
 
-    def _get_attacking_squares(self, r, c):
+    def all_moves(self, r, c):
 
         piece = self.board[r][c]
 
@@ -480,9 +480,9 @@ class FEN:
         return attacked
 
 
-    def find_protecting(self):
+    def find_attacking(self):
 
-        protection = {}
+        attacking = {}
 
         for r in range(10):
             for c in range(9):
@@ -492,24 +492,24 @@ class FEN:
                 if piece == '.':
                     continue
 
-                attacked = self._get_attacking_squares(r, c)
+                moves = self.all_moves(r, c)
 
-                protected = []
+                attacked= []
 
-                for rr, cc in attacked:
+                for rr, cc in moves:
 
                     target = self.board[rr][cc]
 
                     if target == '.':
                         continue
 
-                    if target.isupper() == piece.isupper():
-                        protected.append((rr, cc, target))
+                    if target.isupper() != piece.isupper():
+                        attacked.append((rr, cc, target))
 
-                if protected:
-                    protection[(r, c, piece)] = protected
+                if attacked:
+                    attacking[(r, c, piece)] = attacked
 
-        return protection
+        return attacking
 
     def find_protected_by(self):
 
@@ -539,7 +539,7 @@ class FEN:
                             continue
 
                         # Check whether defender attacks target
-                        attacked = self._get_attacking_squares(
+                        attacked = self.all_moves(
                             rr, cc
                         )
 
