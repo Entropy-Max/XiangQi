@@ -370,9 +370,9 @@ class FEN:
              return 0 <= r < 10 and 0 <= c < 9
     
         def add(rr, cc):
-            #if inside(rr, cc):
-            # Include both empty and occupied squares.
-            attacked.append((rr, cc))
+            if inside(rr, cc):
+                # Include both empty and occupied squares.
+                attacked.append((rr, cc))
 
         if kind == 'R':
             # Rook: horizontal and vertical.
