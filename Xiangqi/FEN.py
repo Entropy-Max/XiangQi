@@ -251,7 +251,7 @@ class FEN:
             print(' '.join(r))
 
     
-    def draw(self, heatmap=None, swot=false): 
+    def draw(self, heatmap=None, swot=False): 
 
         # Board config
         cell_size = 60
