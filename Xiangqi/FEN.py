@@ -1,10 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont
 from IPython.display import display
-
-# FEN (Forsyth-Edwards Notation)
-# https://xiangqiboard.com/
-# https://xiangqiboard.com/editor
-# https://xqbase.com/tools/xqviewer.htm
+import math
 
 def _value_to_color(v, vmax):
     if v >= 0:
@@ -18,6 +14,56 @@ def _value_to_color(v, vmax):
         g = int(255 * (1 - t))
         b = int(255)
     return (r, g, b)
+
+def draw_arrow(draw, start, end, color='green', width=3):
+
+    x1, y1 = start
+    x2, y2 = end
+
+    # Direction vector
+    dx = x2 - x1
+    dy = y2 - y1
+
+    length = math.sqrt(dx**2 + dy**2)
+
+    if length == 0:
+        return
+
+    ux = dx / length
+    uy = dy / length
+
+    # Shorten arrow at both ends to avoid covering pieces
+    offset = cell_size * 0.38
+
+    sx = x1 + ux * offset
+    sy = y1 + uy * offset
+
+    ex = x2 - ux * offset
+    ey = y2 - uy * offset
+
+    # Draw arrow line
+    draw.line((sx, sy, ex, ey), fill=color, width=width)
+
+    # Arrowhead
+    head_length = cell_size * 0.18
+    head_width = cell_size * 0.12
+
+    px = -uy
+    py = ux
+
+    p1 = (ex, ey)
+
+    p2 = (
+        ex - ux * head_length + px * head_width,
+        ey - uy * head_length + py * head_width
+    )
+
+    p3 = (
+        ex - ux * head_length - px * head_width,
+        ey - uy * head_length - py * head_width
+    )
+
+    draw.polygon([p1, p2, p3], fill=color)    
 
 def flip_turn(fen_string):
     results= fen_string.split (' ')
@@ -205,7 +251,7 @@ class FEN:
             print(' '.join(r))
 
     
-    def draw(self, heatmap=None): 
+    def draw(self, heatmap=None, swot=false): 
 
         # Board config
         cell_size = 60
@@ -309,6 +355,31 @@ class FEN:
 
             draw.text((x, y), chr(codepoint), font=font_piece, fill='black', anchor="mm")
 
+        if swot:
+            # Find protection relationships
+            protection = self.find_attacking()
+
+            # Draw protection arrows first
+            for target, defenders in protection.items():
+
+                r, c, piece = target
+
+                target_x = c * cell_size + cell_size // 2
+                target_y = r * cell_size + cell_size // 2
+
+                for rr, cc, defender in defenders:
+
+                    defender_x = cc * cell_size + cell_size // 2
+                    defender_y = rr * cell_size + cell_size // 2
+
+                    draw_arrow(
+                        draw,
+                        (defender_x, defender_y),
+                        (target_x, target_y),
+                        color='green',
+                        width=3
+                )
+            
         # Example FEN
 
         ranks = self.fen.split()[0].split('/')
