@@ -355,30 +355,6 @@ class FEN:
 
             draw.text((x, y), chr(codepoint), font=font_piece, fill='black', anchor="mm")
 
-        # Example FEN
-
-        ranks = self.fen.split()[0].split('/')
-
-        # Draw pieces with circle + color
-        for row_idx, row in enumerate(ranks):
-            col_idx = 0
-            for ch in row:
-                if ch.isdigit():
-                    col_idx += int(ch)
-                else:
-                    piece_char, color = piece_map.get(ch, ('?', 'gray'))
-                    x = col_idx * cell_size + cell_size // 2
-                    y = row_idx * cell_size + cell_size // 2
-
-                    # Draw circle
-                    radius = cell_size * 0.35
-                    bbox = [x - radius, y - radius, x + radius, y + radius]
-                    draw.ellipse(bbox, outline=color, fill='white', width=2)
-
-                    # Draw piece text
-                    draw.text((x, y), chr(piece_char), font=font_piece, fill=color, anchor="mm")
-                               
-                    col_idx += 1
         if swot:
             # Find attacking relationships
             protection = self.find_attacking()
@@ -468,6 +444,32 @@ class FEN:
                         color=arrow_color,
                         width=5
                     )
+            
+        # Example FEN
+
+        ranks = self.fen.split()[0].split('/')
+
+        # Draw pieces with circle + color
+        for row_idx, row in enumerate(ranks):
+            col_idx = 0
+            for ch in row:
+                if ch.isdigit():
+                    col_idx += int(ch)
+                else:
+                    piece_char, color = piece_map.get(ch, ('?', 'gray'))
+                    x = col_idx * cell_size + cell_size // 2
+                    y = row_idx * cell_size + cell_size // 2
+
+                    # Draw circle
+                    radius = cell_size * 0.35
+                    bbox = [x - radius, y - radius, x + radius, y + radius]
+                    draw.ellipse(bbox, outline=color, fill='white', width=2)
+
+                    # Draw piece text
+                    draw.text((x, y), chr(piece_char), font=font_piece, fill=color, anchor="mm")
+                               
+                    col_idx += 1
+        
         return img
 
     def draw_new(self,orientation='h'):
