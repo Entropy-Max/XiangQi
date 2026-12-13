@@ -389,35 +389,6 @@ class FEN:
             # Find protection relationships
             protection = self.find_protected_by()
 
-            unprotected = [
-                target
-                for target, defenders in protection.items()
-                if not defenders
-            ]
-
-            for r, c, piece in unprotected:
-
-                x = c * cell_size + cell_size // 2
-                y = r * cell_size + cell_size // 2
-
-                radius = cell_size * 0.35
-
-                bbox = [
-                    x - radius, y - radius,
-                    x + radius, y + radius
-                ]
-
-                if piece.isupper():
-                    circle_color = 'black'
-                else:
-                    circle_color = 'orange'
-
-                draw.ellipse(
-                    bbox,
-                    outline=circle_color,
-                    width=2
-                )
-
             # Draw protection arrows first
             for target, defenders in protection.items():
 
@@ -469,7 +440,37 @@ class FEN:
                     draw.text((x, y), chr(piece_char), font=font_piece, fill=color, anchor="mm")
                                
                     col_idx += 1
-        
+            
+        if swot:
+            unprotected = [
+                target
+                for target, defenders in protection.items()
+                if not defenders
+             ]
+
+            for r, c, piece in unprotected:
+
+                x = c * cell_size + cell_size // 2
+                y = r * cell_size + cell_size // 2
+
+                radius = cell_size * 0.35
+
+                bbox = [
+                    x - radius, y - radius,
+                    x + radius, y + radius
+                ]
+
+                if piece.isupper():
+                    circle_color = 'black'
+                else:
+                    circle_color = 'orange'
+
+                draw.ellipse(
+                    bbox,
+                    outline=circle_color,
+                    width=2
+                )
+                
         return img
 
     def draw_new(self,orientation='h'):
