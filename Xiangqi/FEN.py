@@ -407,10 +407,15 @@ class FEN:
                     x + radius, y + radius
                 ]
 
+                if piece.isupper():
+                    circle_color = 'black'
+                else:
+                    circle_color = 'orange'
+
                 draw.ellipse(
                     bbox,
-                    outline='orange',
-                    width=5
+                    outline=circle_color,
+                    width=6
                 )
 
             # Draw protection arrows first
