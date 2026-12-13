@@ -439,7 +439,7 @@ class FEN:
                 draw.ellipse(
                     bbox,
                     outline=circle_color,
-                    width=6
+                    width=2
                 )
 
             # Draw protection arrows first
