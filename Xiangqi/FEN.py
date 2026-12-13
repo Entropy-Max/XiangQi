@@ -356,8 +356,33 @@ class FEN:
             draw.text((x, y), chr(codepoint), font=font_piece, fill='black', anchor="mm")
 
         if swot:
-            # Find protection relationships
+            # Find attacking relationships
             protection = self.find_attacking()
+
+            # Draw protection arrows first
+            for attacker, target in protection.items():
+
+                r, c, piece = attacker
+
+                attacker_x = c * cell_size + cell_size // 2
+                attacker_y = r * cell_size + cell_size // 2
+
+                for rr, cc, target in target:
+
+                    target_x = cc * cell_size + cell_size // 2
+                    target_y = rr * cell_size + cell_size // 2
+
+                    draw_arrow(
+                        draw,
+                        (attacker_x, attacker_y),
+                        (target_x, target_y),
+                        cell_size,
+                        color='red',
+                        width=4
+                )
+            
+            # Find protection relationships
+            protection = self.find_protected_by()
 
             # Draw protection arrows first
             for target, defenders in protection.items():
@@ -378,7 +403,7 @@ class FEN:
                         (target_x, target_y),
                         cell_size,
                         color='green',
-                        width=3
+                        width=5
                 )
             
         # Example FEN
