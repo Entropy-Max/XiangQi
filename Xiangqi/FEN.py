@@ -367,7 +367,7 @@ class FEN:
                 attacker_x = c * cell_size + cell_size // 2
                 attacker_y = r * cell_size + cell_size // 2
 
-                if attacker.isupper():
+                if piece.isupper():
                     arrow_color = 'red'
                 else:
                     arrow_color = 'purple'
@@ -397,7 +397,7 @@ class FEN:
                 target_x = c * cell_size + cell_size // 2
                 target_y = r * cell_size + cell_size // 2
 
-                if target.isupper():
+                if piece.isupper():
                     arrow_color = 'green'
                 else:
                     arrow_color = 'blue'
