@@ -367,6 +367,11 @@ class FEN:
                 attacker_x = c * cell_size + cell_size // 2
                 attacker_y = r * cell_size + cell_size // 2
 
+                if attacker.isupper():
+                    arrow_color = 'red'
+                else:
+                    arrow_color = 'purple'
+    
                 for rr, cc, target in target:
 
                     target_x = cc * cell_size + cell_size // 2
@@ -377,7 +382,7 @@ class FEN:
                         (attacker_x, attacker_y),
                         (target_x, target_y),
                         cell_size,
-                        color='red',
+                        color=arrow_color,
                         width=4
                 )
             
@@ -392,6 +397,11 @@ class FEN:
                 target_x = c * cell_size + cell_size // 2
                 target_y = r * cell_size + cell_size // 2
 
+                if target.isupper():
+                    arrow_color = 'green'
+                else:
+                    arrow_color = 'blue'
+                    
                 for rr, cc, defender in defenders:
 
                     defender_x = cc * cell_size + cell_size // 2
@@ -402,7 +412,7 @@ class FEN:
                         (defender_x, defender_y),
                         (target_x, target_y),
                         cell_size,
-                        color='green',
+                        color=arrow_color,
                         width=5
                 )
             
