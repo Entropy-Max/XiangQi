@@ -15,7 +15,7 @@ def _value_to_color(v, vmax):
         b = int(255)
     return (r, g, b)
 
-def draw_arrow(draw, start, end, color='green', width=3):
+def draw_arrow(draw, start, end, cell_size, color='green', width=3):
 
     x1, y1 = start
     x2, y2 = end
@@ -376,6 +376,7 @@ class FEN:
                         draw,
                         (defender_x, defender_y),
                         (target_x, target_y),
+                        cell_size,
                         color='green',
                         width=3
                 )
