@@ -400,7 +400,7 @@ class FEN:
                 x = c * cell_size + cell_size // 2
                 y = r * cell_size + cell_size // 2
 
-                radius = cell_size * 0.43
+                radius = cell_size * 0.35
 
                 bbox = [
                     x - radius, y - radius,
