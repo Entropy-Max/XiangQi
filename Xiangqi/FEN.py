@@ -468,7 +468,7 @@ class FEN:
                 draw.ellipse(
                     bbox,
                     outline=circle_color,
-                    width=2
+                    width=3
                 )
                 
         return img
