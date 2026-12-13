@@ -384,10 +384,34 @@ class FEN:
                         cell_size,
                         color=arrow_color,
                         width=4
-                )
+                    )
             
             # Find protection relationships
             protection = self.find_protected_by()
+
+            unprotected = [
+                target
+                for target, defenders in protection.items()
+                if not defenders
+            ]
+
+            for r, c, piece in unprotected:
+
+                x = c * cell_size + cell_size // 2
+                y = r * cell_size + cell_size // 2
+
+                radius = cell_size * 0.43
+
+                bbox = [
+                    x - radius, y - radius,
+                    x + radius, y + radius
+                ]
+
+                draw.ellipse(
+                    bbox,
+                    outline='orange',
+                    width=5
+                )
 
             # Draw protection arrows first
             for target, defenders in protection.items():
@@ -414,7 +438,7 @@ class FEN:
                         cell_size,
                         color=arrow_color,
                         width=5
-                )
+                    )
             
         # Example FEN
 
