@@ -386,9 +386,10 @@ class FEN:
                         width=4
                     )
             
-            # Find protection relationships
-            protection = self.find_protected_by()
+        # Find protection relationships
+        protection = self.find_protected_by()
 
+        if swot:
             # Draw protection arrows first
             for target, defenders in protection.items():
 
@@ -441,35 +442,34 @@ class FEN:
                                
                     col_idx += 1
             
-        if swot:
-            unprotected = [
-                target
-                for target, defenders in protection.items()
-                if not defenders
-             ]
+        unprotected = [
+            target
+            for target, defenders in protection.items()
+            if not defenders
+            ]
 
-            for r, c, piece in unprotected:
+        for r, c, piece in unprotected:
 
-                x = c * cell_size + cell_size // 2
-                y = r * cell_size + cell_size // 2
+            x = c * cell_size + cell_size // 2
+            y = r * cell_size + cell_size // 2
 
-                radius = cell_size * 0.35
+            radius = cell_size * 0.35
 
-                bbox = [
-                    x - radius, y - radius,
-                    x + radius, y + radius
-                ]
+            bbox = [
+                x - radius, y - radius,
+                x + radius, y + radius
+            ]
 
-                if piece.isupper():
-                    circle_color = 'black'
-                else:
-                    circle_color = 'orange'
+            if piece.isupper():
+                circle_color = 'black'
+            else:
+                circle_color = 'orange'
 
-                draw.ellipse(
-                    bbox,
-                    outline=circle_color,
-                    width=3
-                )
+            draw.ellipse(
+                bbox,
+                outline=circle_color,
+                width=3
+            )
                 
         return img
 
