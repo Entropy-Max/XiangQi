@@ -491,7 +491,7 @@ class FEN:
 
         display(new_img)      
 
-    def all_moves(self, r, c):
+        def all_moves(self, r, c):
 
         piece = self.board[r][c]
 
@@ -616,6 +616,131 @@ class FEN:
 
         return attacked
 
+
+    def full_threats(self, r, c):
+
+        piece = self.board[r][c]
+
+        if piece == '.':
+            return []
+
+        color = piece.isupper()
+        kind = piece.upper()
+
+        attacked = []
+
+        def inside(r, c):
+             return 0 <= r < 10 and 0 <= c < 9
+    
+        def add(rr, cc):
+            if inside(rr, cc):
+                # Include both empty and occupied squares.
+                attacked.append((rr, cc))
+
+        if kind == 'R':
+            # Rook: horizontal and vertical.
+            for dr, dc in [(1,0), (-1,0), (0,1), (0,-1)]:
+                rr, cc = r + dr, c + dc
+
+                while inside(rr, cc):
+                    add(rr, cc)
+
+                    if self.board[rr][cc] != '.':
+                        break
+
+                    rr += dr
+                    cc += dc
+
+        elif kind == 'C':
+            # Cannon: ordinary movement through empty squares.
+            # Capture squares require exactly one screen.
+            for dr, dc in [(1,0), (-1,0), (0,1), (0,-1)]:
+                rr, cc = r + dr, c + dc
+
+                while inside(rr, cc) and self.board[rr][cc] == '.':
+                    rr += dr
+                    cc += dc
+
+                # First occupied square is the screen.
+                if inside(rr, cc):
+                    rr += dr
+                    cc += dc
+
+                    while inside(rr, cc):
+                        add(rr, cc)
+                        if self.board[rr][cc] != '.':               
+                            break
+
+                        rr += dr
+                        cc += dc
+
+        elif kind == 'N':
+            # Horse: leg-blocking rules.
+            moves = [
+                (-2,-1,-1,0), (-2,1,-1,0),
+                (2,-1,1,0), (2,1,1,0),
+                (-1,-2,0,-1), (1,-2,0,-1),
+                (-1,2,0,1), (1,2,0,1)
+            ]
+
+            for dr, dc, lr, lc in moves:
+                leg_r, leg_c = r + lr, c + lc
+
+                if inside(leg_r, leg_c) and self.board[leg_r][leg_c] == '.':
+                    add(r + dr, c + dc)
+
+        elif kind == 'B':
+            # Elephant: eye-blocking rules.
+            for dr, dc in [(-2,-2), (-2,2), (2,-2), (2,2)]:
+                er, ec = r + dr // 2, c + dc // 2
+                rr, cc = r + dr, c + dc
+
+                # Elephant cannot cross the river.
+                if color and rr < 5:
+                    continue
+                if not color and rr > 4:
+                    continue
+
+                if inside(rr, cc) and self.board[er][ec] == '.':
+                    add(rr, cc)
+
+        elif kind == 'A':
+            # Advisor: one diagonal step inside palace.
+            for dr, dc in [(-1,-1), (-1,1), (1,-1), (1,1)]:
+                rr, cc = r + dr, c + dc
+
+                if inside(rr, cc) and 3 <= cc <= 5:
+                    if color and 7 <= rr <= 9:
+                        add(rr, cc)
+                    elif not color and 0 <= rr <= 2:
+                        add(rr, cc)
+
+        elif kind == 'K':
+            # King: one orthogonal step inside palace.
+            for dr, dc in [(-1,0), (1,0), (0,-1), (0,1)]:
+                rr, cc = r + dr, c + dc
+
+                if inside(rr, cc) and 3 <= cc <= 5:
+                    if color and 7 <= rr <= 9:
+                        add(rr, cc)
+                    elif not color and 0 <= rr <= 2:
+                        add(rr, cc)
+
+        elif kind == 'P':
+            # Pawn.
+            forward = -1 if color else 1
+
+            add(r + forward, c)
+
+            # After crossing river, pawn can move sideways.
+            crossed = r <= 4 if color else r >= 5
+
+            if crossed:
+                add(r, c - 1)
+                add(r, c + 1)
+
+        return attacked
+
     def influence_sphere(self):
 
         white = [[0] * 9 for _ in range(10)]
@@ -630,12 +755,12 @@ class FEN:
                     continue
                 elif piece.isupper():
                     white[r][c] += 1
-                    moves = self.all_moves(r, c)
+                    moves = self.full_threats(r, c)
                     for rr, cc in moves:
                         white[rr][cc] += 1
                 else:
                     black[r][c] -= 1
-                    moves = self.all_moves(r, c)
+                    moves = self.full_threats(r, c)
                     for rr, cc in moves:
                         black[rr][cc] -= 1
 
