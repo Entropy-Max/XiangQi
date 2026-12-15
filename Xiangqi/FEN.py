@@ -491,7 +491,7 @@ class FEN:
 
         display(new_img)      
 
-        def all_moves(self, r, c):
+    def all_moves(self, r, c):
 
         piece = self.board[r][c]
 
