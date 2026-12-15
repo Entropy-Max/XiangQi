@@ -628,18 +628,17 @@ class FEN:
 
                 if piece == '.':
                     continue
-
-                moves = self.all_moves(r, c)
-
-                if piece.isupper():
+                elif piece.isupper():
+                    moves = self.all_moves(r, c)
                     for rr, cc in moves:
                         white[rr][cc] += 1
                 else:
+                    moves = self.all_moves(r, c)
                     for rr, cc in moves:
                         black[rr][cc] -= 1
 
         sphere = [
-            [white[r][c] - black[r][c] for c in range(9)]
+            [white[r][c] + black[r][c] for c in range(9)]
             for r in range(10)
         ]
 
