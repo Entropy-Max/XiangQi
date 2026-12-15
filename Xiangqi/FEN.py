@@ -629,10 +629,12 @@ class FEN:
                 if piece == '.':
                     continue
                 elif piece.isupper():
+                    white[r][c] += 1
                     moves = self.all_moves(r, c)
                     for rr, cc in moves:
                         white[rr][cc] += 1
                 else:
+                    black[r][c] -= 1
                     moves = self.all_moves(r, c)
                     for rr, cc in moves:
                         black[rr][cc] -= 1
