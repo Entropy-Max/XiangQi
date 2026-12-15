@@ -616,6 +616,35 @@ class FEN:
 
         return attacked
 
+    def influence_sphere(self):
+
+        white = [[0] * 9 for _ in range(10)]
+        black = [[0] * 9 for _ in range(10)]
+
+        for r in range(10):
+            for c in range(9):
+
+                piece = self.board[r][c]
+
+                if piece == '.':
+                    continue
+
+                moves = self.all_moves(r, c)
+
+                if piece.isupper():
+                    for rr, cc in moves:
+                        white[rr][cc] += 1
+                else:
+                    for rr, cc in moves:
+                        black[rr][cc] -= 1
+
+        sphere = [
+            [white[r][c] - black[r][c] for c in range(9)]
+            for r in range(10)
+        ]
+
+        return white,black,sphere
+                     
 
     def find_attacking(self):
 
