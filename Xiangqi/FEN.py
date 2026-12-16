@@ -394,6 +394,9 @@ class FEN:
                         color=arrow_color,
                         width=4
                     )
+
+            if forks: 
+                print(forks)
             
         # Find protection relationships
         protection = self.find_protected_by()
@@ -480,7 +483,7 @@ class FEN:
                 width=3
             )
                 
-        return img,forks
+        return img
 
     def draw_new(self,orientation='h'):
         self.set_red_top()
