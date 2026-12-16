@@ -199,7 +199,7 @@ class FEN:
         elif ur == 1 and orr == 2:
             return 26 + int(um + om >= 4)
         elif ur > 0 and orr == 0:
-             return 28 + int(um + om >= 4)
+            return 28 + int(um + om >= 4)
         else:
             return 30 + int(um + om >= 4)
         
@@ -208,26 +208,35 @@ class FEN:
         ranks = self.fen.split('/')
 
         self.fen = '/'.join(rank[::-1] for rank in ranks)
-
+        self._to_matrix()
+        
     def flip_tb(self):
 
         ranks = self.fen.split('/')
 
         self.fen = '/'.join(rank for rank in ranks[::-1])
+             
+        self._to_matrix()   
         
     def flip_case(self):
 
         self.fen = ''.join(ch.lower() if ch.isupper() else ch.upper() if ch.islower() else ch for ch in self.fen)
+
+        self._to_matrix()
 
     def set_red_top(self):
 
         if not self._is_red_top():
             self.fen = self.fen[::-1]
             
+        self._to_matrix()
+        
     def set_red_bottom(self):
 
         if self._is_red_top():
             self.fen = self.fen[::-1]
+            
+        self._to_matrix()
             
     def _is_red_top(self):
 
@@ -504,7 +513,7 @@ class FEN:
         display(new_img)      
 
     def all_moves(self, r, c):
-
+        
         piece = self.board[r][c]
 
         if piece == '.':
