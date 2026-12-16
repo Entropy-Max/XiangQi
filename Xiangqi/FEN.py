@@ -365,6 +365,17 @@ class FEN:
 
                 r, c, piece = attacker
 
+                # find forks
+                forks = []
+                if len(target) >= 2:
+                    new_fork= {
+                        "attacker": attacker,
+                        "targets": target
+                    }
+                    print(new_fork)        
+                    forks.append(new_fork)
+
+                        
                 attacker_x = c * cell_size + cell_size // 2
                 attacker_y = r * cell_size + cell_size // 2
 
@@ -374,14 +385,6 @@ class FEN:
                     arrow_color = 'purple'
     
                 for rr, cc, target in target:
-
-                    # find forks
-                    forks = []
-                    if len(target) >= 2:
-                        forks.append({
-                            "attacker": attacker,
-                            "targets": target
-                        })
                     
                     target_x = cc * cell_size + cell_size // 2
                     target_y = rr * cell_size + cell_size // 2
@@ -394,9 +397,6 @@ class FEN:
                         color=arrow_color,
                         width=4
                     )
-
-            if forks: 
-                print(forks)
             
         # Find protection relationships
         protection = self.find_protected_by()
