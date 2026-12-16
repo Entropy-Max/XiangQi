@@ -356,36 +356,36 @@ class FEN:
 
             draw.text((x, y), chr(codepoint), font=font_piece, fill='black', anchor="mm")
 
-        # Find attacking relationships
-        protection = self.find_attacking()
+        if swot:
+            # Find attacking relationships
+            protection = self.find_attacking()
         
-        # Draw protection arrows first
-        for attacker, target in protection.items():
+            # Draw protection arrows first
+            for attacker, target in protection.items():
 
-            r, c, piece = attacker
+                r, c, piece = attacker
 
-            attacker_x = c * cell_size + cell_size // 2
-            attacker_y = r * cell_size + cell_size // 2
+                attacker_x = c * cell_size + cell_size // 2
+                attacker_y = r * cell_size + cell_size // 2
 
-            if piece.isupper():
-                arrow_color = 'red'
-            else:
-                arrow_color = 'purple'
+                if piece.isupper():
+                    arrow_color = 'red'
+                else:
+                    arrow_color = 'purple'
     
-            for rr, cc, target in target:
+                for rr, cc, target in target:
 
-                # find forks
-                forks = []
-                if len(target) >= 2:
-                forks.append({
-                    "attacker": attacker,
-                    "targets": target
-                })
+                    # find forks
+                    forks = []
+                    if len(target) >= 2:
+                        forks.append({
+                            "attacker": attacker,
+                            "targets": target
+                        })
                     
-                target_x = cc * cell_size + cell_size // 2
-                target_y = rr * cell_size + cell_size // 2
+                    target_x = cc * cell_size + cell_size // 2
+                    target_y = rr * cell_size + cell_size // 2
 
-                if swot:
                     draw_arrow(
                         draw,
                         (attacker_x, attacker_y),
