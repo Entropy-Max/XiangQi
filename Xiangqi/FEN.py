@@ -318,7 +318,8 @@ class FEN:
                     color = _value_to_color(v, vmax)
 
                     x0 = c * cell_size
-                    y0 = (rows - 1 - r ) * cell_size
+                    # y0 = (rows - 1 - r ) * cell_size
+                    y0 = r * cell_size
                     x1 = x0 + cell_size
                     y1 = y0 + cell_size
 
