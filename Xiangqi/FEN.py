@@ -523,6 +523,8 @@ class FEN:
         kind = piece.upper()
 
         attacked = []
+        horse_legs = []
+        elephant_eyes = []
 
         def inside(r, c):
              return 0 <= r < 10 and 0 <= c < 9
@@ -540,7 +542,7 @@ class FEN:
                 while inside(rr, cc):
                     add(rr, cc)
 
-                    if self.board[rr][cc] != '.':
+                    if self.board[rr][cc] != '.': # either enemy or friend
                         break
 
                     rr += dr
@@ -563,7 +565,7 @@ class FEN:
                     cc += dc
 
                     while inside(rr, cc):
-                        if self.board[rr][cc] != '.':
+                        if self.board[rr][cc] != '.': # either enemy or friend
                             add(rr, cc)
                             break
 
@@ -582,8 +584,11 @@ class FEN:
             for dr, dc, lr, lc in moves:
                 leg_r, leg_c = r + lr, c + lc
 
-                if inside(leg_r, leg_c) and self.board[leg_r][leg_c] == '.':
-                    add(r + dr, c + dc)
+                if inside(leg_r, leg_c): 
+                    if self.board[leg_r][leg_c] == '.':
+                        add(r + dr, c + dc)
+                    else:
+                        horse_legs.append(self.board[leg_r][leg_c])
 
         elif kind == 'B':
             # Elephant: eye-blocking rules.
@@ -592,13 +597,22 @@ class FEN:
                 rr, cc = r + dr, c + dc
 
                 # Elephant cannot cross the river.
-                if color and rr < 5:
-                    continue
-                if not color and rr > 4:
-                    continue
+                if self._is_red_top():
+                    if color and rr > 4:
+                        continue
+                    if not color and rr < 5:
+                        continue
+                else:
+                    if color and rr < 5:
+                        continue
+                    if not color and rr > 4:
+                        continue
 
-                if inside(rr, cc) and self.board[er][ec] == '.':
-                    add(rr, cc)
+                if inside(rr, cc):
+                    if self.board[er][ec] == '.':
+                        add(rr, cc)
+                    else:
+                        elephant_eyes.append(self.board[er][ec])
 
         elif kind == 'A':
             # Advisor: one diagonal step inside palace.
@@ -606,10 +620,16 @@ class FEN:
                 rr, cc = r + dr, c + dc
 
                 if inside(rr, cc) and 3 <= cc <= 5:
-                    if color and 7 <= rr <= 9:
-                        add(rr, cc)
-                    elif not color and 0 <= rr <= 2:
-                        add(rr, cc)
+                    if self._is_red_top():
+                        if color and 0 <= rr <= 2:
+                            add(rr, cc)
+                        elif not color and 7 <= rr <= 9:
+                            add(rr, cc)
+                    else:
+                        if color and 7 <= rr <= 9:
+                            add(rr, cc)
+                        elif not color and 0 <= rr <= 2:
+                            add(rr, cc)
 
         elif kind == 'K':
             # King: one orthogonal step inside palace.
@@ -617,23 +637,41 @@ class FEN:
                 rr, cc = r + dr, c + dc
 
                 if inside(rr, cc) and 3 <= cc <= 5:
-                    if color and 7 <= rr <= 9:
-                        add(rr, cc)
-                    elif not color and 0 <= rr <= 2:
-                        add(rr, cc)
+                    if self._is_red_top():
+                        if color and 0 <= rr <= 2:
+                            add(rr, cc)
+                        elif not color and 7 <= rr <= 9:
+                            add(rr, cc)
+                    else:
+                        if color and 7 <= rr <= 9:
+                            add(rr, cc)
+                        elif not color and 0 <= rr <= 2:
+                            add(rr, cc)
 
         elif kind == 'P':
-            # Pawn.
-            forward = -1 if color else 1
+            # Pawn
+            if self._is_red_top():
+                forward = 1 if color else -1
 
-            add(r + forward, c)
+                add(r + forward, c)
 
-            # After crossing river, pawn can move sideways.
-            crossed = r <= 4 if color else r >= 5
+                # After crossing river, pawn can move sideways.
+                crossed = r >= 5 if color else r <= 4
 
-            if crossed:
-                add(r, c - 1)
-                add(r, c + 1)
+                if crossed:
+                    add(r, c - 1)
+                    add(r, c + 1)
+            else:
+                forward = -1 if color else 1
+
+                add(r + forward, c)
+
+                # After crossing river, pawn can move sideways.
+                crossed = r <= 4 if color else r >= 5
+
+                if crossed:
+                    add(r, c - 1)
+                    add(r, c + 1)
 
         return attacked
 
