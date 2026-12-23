@@ -518,8 +518,11 @@ class FEN:
 
         display(new_img)      
 
-    # future work, chnage to legal_moves
+    # future work, modify all_moved to legal_moves()
+    # excluding eating friendly pieces 
+    
     def all_moves(self, r, c):
+        # moves into empty and occupied by either enemy or friend
         
         piece = self.board[r][c]
 
@@ -684,6 +687,8 @@ class FEN:
 
 
     def full_threats(self, r, c):
+        # difference to all_moves()
+        # cannon behaviour including empty beyond screen
 
         piece = self.board[r][c]
 
