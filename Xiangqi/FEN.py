@@ -832,7 +832,7 @@ class FEN:
 
                 if crossed:
                     add(r, c - 1)
-                   .add(r, c + 1)
+                    add(r, c + 1)
 
         return attacked
 
