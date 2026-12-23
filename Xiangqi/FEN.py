@@ -761,10 +761,16 @@ class FEN:
                 rr, cc = r + dr, c + dc
 
                 # Elephant cannot cross the river.
-                if color and rr < 5:
-                    continue
-                if not color and rr > 4:
-                    continue
+                if self._is_red_top():
+                    if color and rr > 4:
+                        continue
+                    if not color and rr < 5:
+                        continue
+                else:
+                    if color and rr < 5:
+                        continue
+                    if not color and rr > 4:
+                        continue
 
                 if inside(rr, cc) and self.board[er][ec] == '.':
                     add(rr, cc)
@@ -775,10 +781,16 @@ class FEN:
                 rr, cc = r + dr, c + dc
 
                 if inside(rr, cc) and 3 <= cc <= 5:
-                    if color and 7 <= rr <= 9:
-                        add(rr, cc)
-                    elif not color and 0 <= rr <= 2:
-                        add(rr, cc)
+                    if self._is_red_top():
+                        if color and 0 <= rr <= 2:
+                            add(rr, cc)
+                        elif not color and 7 <= rr <= 9:
+                            add(rr, cc)
+                    else:
+                        if color and 7 <= rr <= 9:
+                            add(rr, cc)
+                        elif not color and 0 <= rr <= 2:
+                            add(rr, cc)
 
         elif kind == 'K':
             # King: one orthogonal step inside palace.
@@ -786,23 +798,41 @@ class FEN:
                 rr, cc = r + dr, c + dc
 
                 if inside(rr, cc) and 3 <= cc <= 5:
-                    if color and 7 <= rr <= 9:
-                        add(rr, cc)
-                    elif not color and 0 <= rr <= 2:
-                        add(rr, cc)
+                    if self._is_red_top():
+                        if color and 0 <= rr <= 2:
+                            add(rr, cc)
+                        elif not color and 7 <= rr <= 9 :
+                            add(rr, cc)
+                    else:
+                        if color and 7 <= rr <= 9:
+                            add(rr, cc)
+                        elif not color and 0 <= rr <= 2:
+                            add(rr, cc)
 
         elif kind == 'P':
             # Pawn.
-            forward = -1 if color else 1
+            if self._is_red_top():
+                forward = 1 if color else -1
 
-            add(r + forward, c)
+                add(r + forward, c)
 
-            # After crossing river, pawn can move sideways.
-            crossed = r <= 4 if color else r >= 5
+                # After crossing river, pawn can move sideways.
+                crossed = r >= 5 if color else r <= 4
 
-            if crossed:
-                add(r, c - 1)
-                add(r, c + 1)
+                if crossed:
+                    add(r, c - 1)
+                    add(r, c + 1)
+            else:
+                forward = -1 if color else 1
+
+                add(r + forward, c)
+
+                # After crossing river, pawn can move sideways.
+                crossed = r <= 4 if color else r >= 5
+
+                if crossed:
+                    add(r, c - 1)
+                   .add(r, c + 1)
 
         return attacked
 
