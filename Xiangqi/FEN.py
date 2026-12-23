@@ -497,9 +497,9 @@ class FEN:
     def draw_new(self,heatmap=True,orientation='h'):
         if heatmap:
             self.set_red_top()
-            img1 = self.draw(heatmap=fen.influence_sphere()[1])
+            img1 = self.draw(heatmap=self.influence_sphere()[1])
             self.set_red_bottom()
-            img2 = self.draw(heatmap=fen.influence_sphere()[0])     
+            img2 = self.draw(heatmap=self.influence_sphere()[0])     
         else:
             self.set_red_top()
             img1 = self.draw()
