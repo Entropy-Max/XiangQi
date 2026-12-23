@@ -518,6 +518,7 @@ class FEN:
 
         display(new_img)      
 
+    # future work, chnage to legal_moves
     def all_moves(self, r, c):
         
         piece = self.board[r][c]
@@ -877,7 +878,7 @@ class FEN:
                 if piece == '.':
                     continue
 
-                moves = self.all_moves(r, c)
+                moves = self.full_threats(r, c)
 
                 attacked= []
 
@@ -924,7 +925,7 @@ class FEN:
                             continue
 
                         # Check whether defender attacks target
-                        attacked = self.all_moves(
+                        attacked = self.full_threats(
                             rr, cc
                         )
 
