@@ -494,11 +494,17 @@ class FEN:
                 
         return img
 
-    def draw_new(self,orientation='h'):
-        self.set_red_top()
-        img1 = self.draw()
-        self.set_red_bottom()
-        img2 = self.draw()
+    def draw_new(self,heatmap=True,orientation='h'):
+        if heatmap:
+            self.set_red_top()
+            img1 = self.draw(heatmap=fen.influence_sphere()[1])
+            self.set_red_bottom()
+            img2 = self.draw(heatmap=fen.influence_sphere()[0])     
+        else:
+            self.set_red_top()
+            img1 = self.draw()
+            self.set_red_bottom()
+            img2 = self.draw()
 
         if orientation=='h':
             # Paste both images side by side
