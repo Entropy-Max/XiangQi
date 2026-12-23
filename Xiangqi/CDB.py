@@ -93,7 +93,7 @@ def explore_cdb(fen_string, depth):
 
         # need to check whether no legal moves
 
-        explore(next_fen, depth - 1)
+        explore_cdb(next_fen, depth - 1)
 
 def explore_egtb(fen_string, depth):
     if depth == 0:
@@ -114,4 +114,4 @@ def explore_egtb(fen_string, depth):
 
         # need to check whether no legal moves
 
-        explore(next_fen, depth - 1)
+        explore_egtb(next_fen, depth - 1)
