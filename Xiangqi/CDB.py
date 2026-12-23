@@ -1,5 +1,7 @@
 import requests
 import pandas as pd
+from Xiangqi import PGN
+from Xiangqi.PGN import PGN
 
 def query_cdb(fen_string):
 
