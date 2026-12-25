@@ -195,11 +195,11 @@ class PGN(FEN):
         frames=[]
         if new:
             for i, fen in enumerate(self.fens):
-                img = FEN(fen).draw()
+                img = FEN(fen).draw_new(heatmap=heatmap)
                 frames.append(img)
         else:
             for i, fen in enumerate(self.fens):
-                img = FEN(fen).draw_new(heatmap=heatmap)
+                img = FEN(fen).draw()
                 frames.append(img)
                 
         import glob
