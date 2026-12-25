@@ -517,6 +517,7 @@ class FEN:
             new_img.paste(img2, (0, img1.height))
 
         display(new_img)      
+        return new_img
 
     # future work, modify all_moved to legal_moves()
     # excluding eating friendly pieces 
