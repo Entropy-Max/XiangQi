@@ -189,14 +189,19 @@ class PGN(FEN):
                 self.turn_red = not self.turn_red
                 continue
 
-    def animation(self):
+    def animation(self,new=False,heatmap=False):
 
         # .gif
         frames=[]
-        for i, fen in enumerate(self.fens):
-            img = FEN(fen).draw()
-            frames.append(img)
-
+        if new:
+            for i, fen in enumerate(self.fens):
+                img = FEN(fen).draw()
+                frames.append(img)
+        else:
+            for i, fen in enumerate(self.fens):
+                img = FEN(fen).draw_new(heatmap=heatmap)
+                frames.append(img)
+                
         import glob
 
         # save as gif
