@@ -529,12 +529,12 @@ class FEN:
                     return (r, c)
         return None
 
-    def flying_general(self, side):
+    def flying_general(self):
 
-        opponent = 'b' if side == 'w' else 'w'
-
-        (r1, c1) = self.find_king(side)
-        (r2, c2) = self.find_king(opponent)
+        # mutual relation 
+        
+        (r1, c1) = self.find_king('w')
+        (r2, c2) = self.find_king('b')
 
         return (
             c1 == c2 and
