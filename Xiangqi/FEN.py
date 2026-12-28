@@ -520,8 +520,8 @@ class FEN:
         #display(new_img)      
         return new_img
 
-    def find_king(self):
-        king = 'K' if self.turn_red  else 'k'
+    def find_king(self, side):
+        king = 'K' if side == 'w'  else 'k'
 
         for r in range(10):
             for c in range(9):
@@ -529,11 +529,27 @@ class FEN:
                     return (r, c)
         return None
 
-    def is_in_check(self):
+    def flying_general(self, side):
+
+        opponent = 'b' if side == 'w' else 'w'
+
+        (r1, c1) = self.find_king(side)
+        (r2, c2) = self.find_king(opponent)
+
+        return (
+            c1 == c2 and
+            all(
+                self.board[r][c1] == '.'
+                for r in range(min(r1, r2) + 1, max(r1, r2))
+            )
+        )
+    
+    def is_in_check(self,side):
 
         attackers = []
 
-        king = self.find_king()
+        king = self.find_king(side)
+        
         if king is None:
             return False
 
