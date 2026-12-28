@@ -557,7 +557,7 @@ class FEN:
                 )
 
                 if (kr, kc) in attacked:
-                    protection.append(
+                    attackers.append(
                         (rr, cc, attacker)
                     )
 
