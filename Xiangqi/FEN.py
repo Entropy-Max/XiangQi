@@ -541,9 +541,9 @@ class FEN:
         def add(rr, cc):
             if inside(rr, cc):
                 # Include both empty and occupied squares.
-                if self.board[rr][cc] != '.':
+                if self.board[rr][cc] == '.':
                     attacked.append((rr, cc))
-                elif self.board[rr][cc].isupper() !=color:
+                elif self.board[rr][cc] != '.' and self.board[rr][cc].isupper() !=color:
                     attacked.append((rr, cc))
 
         if kind == 'R':
