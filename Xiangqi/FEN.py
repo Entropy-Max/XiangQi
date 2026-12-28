@@ -522,8 +522,8 @@ class FEN:
     # future work, modify all_moved to legal_moves()
     # excluding eating friendly pieces 
     
-    def all_moves(self, r, c):
-        # moves into empty and occupied by either enemy or friend
+    def legal_moves(self, r, c):
+        # moves into empty and occupied by enemy
         
         piece = self.board[r][c]
 
@@ -543,7 +543,10 @@ class FEN:
         def add(rr, cc):
             if inside(rr, cc):
                 # Include both empty and occupied squares.
-                attacked.append((rr, cc))
+                if self.board[rr][cc] != '.':
+                    attacked.append((rr, cc))
+                elif self.board[rr][cc].isupper()!=color
+                    attacked.append((rr, cc))
 
         if kind == 'R':
             # Rook: horizontal and vertical.
