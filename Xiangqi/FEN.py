@@ -548,7 +548,7 @@ class FEN:
                     continue
 
                 # Only consider enemy pieces
-                if attacker.isupper() == self.red_turn:
+                if attacker.isupper() == self.turn_red:
                     continue
 
                 # Check whether attacker attacks king
