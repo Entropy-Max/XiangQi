@@ -519,11 +519,9 @@ class FEN:
         #display(new_img)      
         return new_img
 
-    # future work, modify all_moved to legal_moves()
-    # excluding eating friendly pieces 
-    
     def legal_moves(self, r, c):
         # moves into empty and occupied by enemy
+        # need to consider check violation 
         
         piece = self.board[r][c]
 
@@ -915,7 +913,7 @@ class FEN:
 
                 piece = self.board[r][c]
 
-                if piece == '.':
+                if piece == '.' or piece.upper=='K':
                     continue
 
                 # Find pieces that protect this piece
