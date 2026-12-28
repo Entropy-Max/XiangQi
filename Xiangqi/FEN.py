@@ -913,7 +913,7 @@ class FEN:
 
                 piece = self.board[r][c]
 
-                if piece == '.' or piece.upper=='K':
+                if piece == '.' or piece.upper() =='K':
                     continue
 
                 # Find pieces that protect this piece
