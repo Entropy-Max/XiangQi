@@ -531,7 +531,7 @@ class FEN:
 
     def is_in_check(self):
 
-        attackers = {}
+        attackers = []
 
         king = self.find_king()
         if king is None:
@@ -735,6 +735,7 @@ class FEN:
 
 
     def full_threats(self, r, c):
+        # returns: list of tuples
         # difference to all_moves()
         # cannon behaviour including empty beyond screen
 
