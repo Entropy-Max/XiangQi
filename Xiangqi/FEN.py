@@ -531,10 +531,16 @@ class FEN:
 
     def flying_general(self):
 
-        # mutual relation 
+        # mutual relationship
         
-        (r1, c1) = self.find_king('w')
-        (r2, c2) = self.find_king('b')
+        king_w = self.find_king('w')
+        king_b = self.find_king('b')
+
+        if king_w is None or king_b is None:
+            return False
+
+        r1, c1 = king_w
+        r2, c2 = king_b
 
         return (
             c1 == c2 and
