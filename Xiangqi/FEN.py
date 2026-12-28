@@ -83,6 +83,7 @@ class FEN:
         fenparts = fen.strip().split()
 
         self.turn_red = True
+
         if len(fenparts)>1:
             # usually six parts, ignore the rest parts
             self.turn_red = fenparts[1].lower() in ['w','r']
@@ -519,6 +520,51 @@ class FEN:
         #display(new_img)      
         return new_img
 
+    def find_king(self):
+        king = 'K' if self.turn_red  else 'k'
+
+        for r in range(10):
+            for c in range(9):
+                if self.board[r][c] == king:
+                    return (r, c)
+        return None
+
+    def is_in_check(self):
+
+        attackers = {}
+
+        king = self.find_king()
+        if king is None:
+            return False
+
+        kr, kc = king
+
+        for rr in range(10):
+            for cc in range(9):
+
+                attacker = self.board[rr][cc]
+
+                if attacker == '.':
+                    continue
+
+                # Only consider enemy pieces
+                if attacker.isupper() == self.red_turn:
+                    continue
+
+                # Check whether attacker attacks king
+                attacked = self.full_threats(
+                    rr, cc
+                )
+
+                if (kr, kc) in attacked:
+                    protection.append(
+                        (rr, cc, attacker)
+                    )
+
+        return attackers
+
+
+    
     def legal_moves(self, r, c):
         # moves into empty and occupied by enemy
         # need to consider check violation 
@@ -545,7 +591,7 @@ class FEN:
                     attacked.append((rr, cc))
                 elif self.board[rr][cc] != '.' and self.board[rr][cc].isupper() !=color:
                     attacked.append((rr, cc))
-
+                    
         if kind == 'R':
             # Rook: horizontal and vertical.
             for dr, dc in [(1,0), (-1,0), (0,1), (0,-1)]:
