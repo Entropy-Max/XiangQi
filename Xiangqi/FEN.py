@@ -1,5 +1,5 @@
 from PIL import Image, ImageDraw, ImageFont
-from IPython.display import display
+#from IPython.display import display
 import math
 
 def _value_to_color(v, vmax):
@@ -89,16 +89,22 @@ class FEN:
             self.turn_red = fenparts[1].lower() in ['w','r']
 
         self.fen = fenparts[0]   
-        self.fens=[self.fen]
+        self.fens= [self.fen]
         
         self.board = [] # matrix 
         self._to_matrix()
 
+        self.pieces = {}
         self.piece_counts = {}
         self.init_piece_counts()
 
-        self.validate()
-      
+        errors = self.validate()
+
+        if errors:
+            print("Invalid board:")
+            for error in errors:
+                print(error)
+    
     def __str__(self):
         return f"FEN(fen={self.fen})"
 
@@ -108,25 +114,44 @@ class FEN:
     
     def validate(self):
 
-        valid = True 
+        errors = [] 
+
+        # validate pieces numbers 
+        max_counts = {
+            'R': 2, 'N': 2, 'B': 2, 'A': 2, 'K': 1, 'C': 2, 'P': 5,
+            'r': 2, 'n': 2, 'b': 2, 'a': 2, 'k': 1, 'c': 2, 'p': 5
+        }
+
+        for piece, maximum in max_counts.items():
+            count = self.piece_counts.get(piece, 0)
+
+            if count > maximum:
+                errors.append(
+                    f"{piece}: {count} found, maximum allowed {maximum}"
+                )
+
+            if piece in ('K', 'k') and count < 1:
+                errors.append(f'{piece}: missing king')
+    
+        # validate pieces mobility regime 
         
-        if len(self.board)!=10:
-            valid = False 
-            print("Warning: 10 ranks Expected")
+        # validate flying general
+        if self.flying_general():
+            errors.append("Flying general!")
+        
+        if len(self.board)!=10: 
+            errors.append("Warning: 10 ranks Expected")
         
         for rank in self.board:
            
             if len(rank)!=9:
-                valid = False
-                print(f"Warning: 9 files expected in rank {rank}")
+                errors.append(f"Warning: 9 files expected in rank {rank}")
 
             for each in rank: 
                 if not(each in 'PRCBANKprcbank123456789.'):
-                    valid = False
-                    print("PRCBANKprcbank123456789. expected!")
+                    errors.append("PRCBANKprcbank123456789. expected!")
 
-        # validate pieces numbers 
-        # validate pieces mobility regime 
+        return error
 
     def _to_matrix(self):
 
@@ -173,6 +198,9 @@ class FEN:
             for c, cell in enumerate(row):
                 if cell == '.':
                     continue
+                if cell not in self.pieces:
+                    self.pieces[cell] = []
+                self.pieces[cell].append((r,c))
                 count = self.piece_counts.get(cell, 0) + 1
                 self.piece_counts[cell] = count
      
