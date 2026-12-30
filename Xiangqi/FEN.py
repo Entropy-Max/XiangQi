@@ -134,7 +134,58 @@ class FEN:
                 errors.append(f'{piece}: missing king')
     
         # validate pieces mobility regime 
-        
+        white_ferz = {
+            (8, 3), (8, 5), (7, 4), (6, 3), (6, 5)
+        }
+
+        black_ferz = {
+            (1, 3), (1, 5), (2, 4), (3, 3), (3, 5)
+        }
+
+        white_elephant = {
+            (9, 2), (9, 6),
+            (7, 0), (7, 4), (7, 8),
+            (5, 2), (5, 6)
+        }
+
+        black_elephant = {
+            (4, 2), (4, 6),
+            (2, 0), (2, 4), (2, 8),
+            (0, 2), (0, 6)
+        }
+
+        white_soldier = {
+            (r, c)
+            for r in range(4, 10)
+            for c in (0, 2, 4, 6, 8)
+        }
+
+        black_soldier = {
+            (r, c)
+            for r in range(0, 6)
+            for c in (0, 2, 4, 6, 8)
+        }
+
+        regions = {
+            'A': white_ferz,
+            'a': black_ferz,
+            'B': white_elephant,
+            'b': black_elephant,
+            'P': white_soldier,
+            'p': black_soldier
+        }
+
+        for piece, positions in self.pieces.items():
+
+            if piece not in regions:
+                continue
+
+            for r, c in positions:
+                if (r, c) not in regions[piece]:
+                    errors.append(
+                        f'{piece} at ({r}, {c}) outside mobility region'
+                    )
+
         # validate flying general
         if self.flying_general():
             errors.append("Flying general!")
