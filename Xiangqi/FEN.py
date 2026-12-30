@@ -111,9 +111,27 @@ class FEN:
     def get(self):
         turn = 'w' if self.turn_red else 'b'
         return f'{self.fen} {turn}'
+
+    def crossed_river(self, piece, r, c, side):
+
+        if side not in ('w', 'b'):
+            return False
+
+        # Determine whether the soldier is on its own side
+        if piece == 'P':  # Red
+            own_side = (r >= 5) if side == 'w' else (r <= 4)
+
+        elif piece == 'p':  # Black
+            own_side = (r <= 4) if side == 'w' else (r >= 5)
+
+        # Before crossing: only even columns
+        # After crossing: all columns
+        return not own_side 
     
     def validate(self):
 
+        side = 'w' if self.turn_red() else 'b'
+        
         errors = [] 
 
         # validate pieces numbers 
@@ -134,12 +152,12 @@ class FEN:
                 errors.append(f'{piece}: missing king')
     
         # validate pieces mobility regime 
-        white_ferz = {
-            (8, 3), (8, 5), (7, 4), (6, 3), (6, 5)
+        white_advisor = {
+            (9, 3), (9, 5), (8, 4), (7, 3), (7, 5)
         }
 
-        black_ferz = {
-            (1, 3), (1, 5), (2, 4), (3, 3), (3, 5)
+        black_advisor = {
+            (0, 3), (0, 5), (1, 4), (2, 3), (2, 5)
         }
 
         white_elephant = {
@@ -154,38 +172,49 @@ class FEN:
             (0, 2), (0, 6)
         }
 
-        white_soldier = {
-            (r, c)
-            for r in range(4, 10)
-            for c in (0, 2, 4, 6, 8)
+        white_king = {
+            (9, 3), (9, 4), (9,5),
+            (8, 3), (8, 4), (8, 5),
+            (7, 3), (7, 4), (7,5)
         }
 
-        black_soldier = {
-            (r, c)
-            for r in range(0, 6)
-            for c in (0, 2, 4, 6, 8)
+        black_king = {
+            (0, 3), (0, 4), (0,5),
+            (1, 3), (1, 4), (1, 5),
+            (2, 3), (2, 4), (2,5)
         }
-
+        
         regions = {
-            'A': white_ferz,
-            'a': black_ferz,
+            'A': white_advisor,
+            'a': black_advisor,
             'B': white_elephant,
             'b': black_elephant,
-            'P': white_soldier,
-            'p': black_soldier
+            'K': white_king,
+            'k': black_king
         }
 
+        def rotate_position(r, c, side):
+            if side == 'b':
+                return (9 - r, 8 - c)
+            return (r, c)
+    
         for piece, positions in self.pieces.items():
 
-            if piece not in regions:
-                continue
-
-            for r, c in positions:
-                if (r, c) not in regions[piece]:
-                    errors.append(
-                        f'{piece} at ({r}, {c}) outside mobility region'
+            if piece in regions:
+                for r, c in positions:
+                    r,c = rotate_position(r,c,side)
+                    if (r, c) not in regions[piece]:
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
                     )
 
+            elif piece in ('P', 'p'):
+                for r, c in positions:
+                    if not self.crossed_river(piece,r,side) and c % 2 != 0: 
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
+                        )
+                    
         # validate flying general
         if self.flying_general():
             errors.append("Flying general!")
