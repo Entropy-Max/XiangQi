@@ -231,7 +231,7 @@ class FEN:
                 if not(each in 'PRCBANKprcbank123456789.'):
                     errors.append("PRCBANKprcbank123456789. expected!")
 
-        return error
+        return errors
 
     def _to_matrix(self):
 
