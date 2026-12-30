@@ -112,10 +112,9 @@ class FEN:
         turn = 'w' if self.turn_red else 'b'
         return f'{self.fen} {turn}'
 
-    def crossed_river(self, piece, r, c, side):
-
-        if side not in ('w', 'b'):
-            return False
+    def crossed_river(self, piece, r):
+     
+        side = 'b' if self._is_red_top() else 'w'
 
         # Determine whether the soldier is on its own side
         if piece == 'P':  # Red
@@ -126,11 +125,12 @@ class FEN:
 
         # Before crossing: only even columns
         # After crossing: all columns
+        
         return not own_side 
     
     def validate(self):
 
-        side = 'w' if self.turn_red else 'b'
+        side = 'b' if self._is_red_top() else 'w'
         
         errors = [] 
 
@@ -210,7 +210,7 @@ class FEN:
 
             elif piece in ('P', 'p'):
                 for r, c in positions:
-                    if not self.crossed_river(piece,r,side) and c % 2 != 0: 
+                    if not self.crossed_river(piece,r) and c % 2 != 0: 
                         errors.append(
                             f'{piece} at ({r}, {c}) outside mobility region'
                         )
