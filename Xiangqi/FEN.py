@@ -130,7 +130,7 @@ class FEN:
     
     def validate(self):
 
-        side = 'w' if self.turn_red() else 'b'
+        side = 'w' if self.turn_red else 'b'
         
         errors = [] 
 
