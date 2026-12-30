@@ -130,6 +130,15 @@ class FEN:
     
     def validate(self):
 
+        # K and k can not missing 
+        red_king = self.find_king('w')
+        black_king = self.find_king('b')
+
+        # Check whether both kings exist
+        if red_king is None or black_king is None:
+            print("Both kings should be on baord!")
+            return None
+            
         side = 'b' if self._is_red_top() else 'w'
         
         errors = [] 
@@ -348,21 +357,18 @@ class FEN:
         self._to_matrix()
             
     def _is_red_top(self):
+        
+        red_king = self.find_king('w')
+        black_king = self.find_king('b')
 
-        ranks = self.fen.split('/')
-
-        red_king_rank = next((i for i, r in enumerate(ranks) if 'K' in r), None)
-        black_king_rank = next((i for i, r in enumerate(ranks) if 'k' in r), None)
-
-        # Decide whether red side is on top
-        if red_king_rank is not None and black_king_rank is not None:
-            if red_king_rank < black_king_rank:
-                return True
-            else:
-                return False 
-        else:
+        # Check whether both kings exist
+        if red_king is None or black_king is None:
             print("Could not determine (no kings found).")
+            return None
 
+        # Compare their row positions
+        return red_king[0] < black_king[0]
+    
     def print(self):
 
         for r in self.board:
