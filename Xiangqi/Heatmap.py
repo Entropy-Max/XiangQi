@@ -73,3 +73,44 @@ def heatmap(engine,BASE_FEN,piece):
           
     return heatmap_data
 
+def mobility(piece):
+
+    # heatmap[rank][file] # rank 0..9, file 0..8
+
+    heatmap_data = [[0.0 for _ in range(9)] for _ in range(10)]
+
+    for rank in range(10):
+        for file in range(9):
+            fen_string='3k5/9/9/4p4/9/9/9/9/9/5K3'
+            fen=FEN(fen_string)
+            #fen._to_matrix()
+
+            #r = 9 - rank
+            if piece == 'k':
+                fen.board[0][3]='.'
+                fen.board[9][5]='.'
+                fen.board[9][4]='K'
+            elif piece == 'K':
+                fen.board[9][5]='.'
+                fen.board[0][3]='.'
+                fen.board[0][4]='k'
+            else:
+                if fen.board[rank][file]== 'k':
+                    fen.board[rank][file+1]='k'
+                elif fen.board[rank][file]== 'K':
+                    fen.board[rank][file-1]='K'
+
+            fen.board[rank][file]=piece
+
+            fen.piece_counts={}
+            fen.init_piece_counts()
+
+            errors = fen.validate()
+            #print(errors)
+
+            if errors:
+                heatmap_data[rank][file] = 1
+            else:
+                heatmap_data[rank][file] = -1
+            
+    return heatmap_data
