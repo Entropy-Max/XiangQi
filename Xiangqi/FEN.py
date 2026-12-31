@@ -2,17 +2,24 @@ from PIL import Image, ImageDraw, ImageFont
 #from IPython.display import display
 import math
 
-def _value_to_color(v, vmax):
+def _value_to_color(v, vmax,
+                    positive_color=(255, 140, 0),
+                    negative_color=(0, 0, 255)):
+
     if v >= 0:
         t = min(v / vmax, 1.0)
-        r = int(255)
-        g = int(255 * (1 - t))
-        b = int(255 * (1 - t))
+
+        r = int(255 + (positive_color[0] - 255) * t)
+        g = int(255 + (positive_color[1] - 255) * t)
+        b = int(255 + (positive_color[2] - 255) * t)
+
     else:
         t = min(-v / vmax, 1.0)
-        r = int(255 * (1 - t))
-        g = int(255 * (1 - t))
-        b = int(255)
+
+        r = int(255 + (negative_color[0] - 255) * t)
+        g = int(255 + (negative_color[1] - 255) * t)
+        b = int(255 + (negative_color[2] - 255) * t)
+
     return (r, g, b)
 
 def draw_arrow(draw, start, end, cell_size, color='green', width=3):
