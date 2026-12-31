@@ -128,7 +128,7 @@ class FEN:
         
         return not own_side 
     
-    def validate(self,strict=True):
+    def validate(self):
 
         # handle with two perspectives 
         
