@@ -3,8 +3,8 @@ from PIL import Image, ImageDraw, ImageFont
 import math
 
 def _value_to_color(v, vmax,
-                    positive_color=(255, 140, 0),
-                    negative_color=(0, 0, 255)):
+                    positive_color=(255, 192, 203),
+                    negative_color=(0, 180, 0)):
 
     if v >= 0:
         t = min(v / vmax, 1.0)
