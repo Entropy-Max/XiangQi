@@ -130,20 +130,33 @@ class FEN:
     
     def validate(self):
 
-        # K and k can not missing 
-        red_king = self.find_king('w')
-        black_king = self.find_king('b')
-
-        # Check whether both kings exist
-        if red_king is None or black_king is None:
-            print("Both kings should be on baord!")
-            return None
-            
+        # handle with two perspectives 
+        
         side = 'b' if self._is_red_top() else 'w'
         
         errors = [] 
 
+        # Missing king has hihgest priority
+        # Check whether both kings exist
+        
+        red_king = self.find_king('w')
+        black_king = self.find_king('b')
+
+        if red_king is None :
+            errors.append("Red king is missing!")
+            return None
+
+        if black_king is None:
+            errors.append("Black king is missing!")
+            return None
+            
+        # validate flying general
+        
+        if self.flying_general():
+            errors.append("Flying general!")
+
         # validate pieces numbers 
+        
         max_counts = {
             'R': 2, 'N': 2, 'B': 2, 'A': 2, 'K': 1, 'C': 2, 'P': 5,
             'r': 2, 'n': 2, 'b': 2, 'a': 2, 'k': 1, 'c': 2, 'p': 5
@@ -157,10 +170,8 @@ class FEN:
                     f"{piece}: {count} found, maximum allowed {maximum}"
                 )
 
-            if piece in ('K', 'k') and count < 1:
-                errors.append(f'{piece}: missing king')
-    
         # validate pieces mobility regime 
+        
         white_advisor = {
             (9, 3), (9, 5), (8, 4), (7, 3), (7, 5)
         }
@@ -209,7 +220,7 @@ class FEN:
     
         for piece, positions in self.pieces.items():
 
-            if piece in regions:
+            if piece in regions: # advisor,bishop,king
                 for r, c in positions:
                     r,c = rotate_position(r,c,side)
                     if (r, c) not in regions[piece]:
@@ -217,16 +228,35 @@ class FEN:
                             f'{piece} at ({r}, {c}) outside mobility region'
                     )
 
-            elif piece in ('P', 'p'):
+            elif piece =='P':
                 for r, c in positions:
-                    if not self.crossed_river(piece,r) and c % 2 != 0: 
+                    if not 0 <= r <= 6 and side ='w':
                         errors.append(
                             f'{piece} at ({r}, {c}) outside mobility region'
                         )
-                    
-        # validate flying general
-        if self.flying_general():
-            errors.append("Flying general!")
+                    elif not 3 <= r <= 9 and side ='b':
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
+                        )
+                    elif not self.crossed_river(piece,r) and c % 2 != 0:
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
+                        )
+
+            elif piece == 'p':
+                for r, c in positions:
+                    if not 0 <= r <= 6 and side ='b':
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
+                        )
+                    elif not 3 <= r <= 9 and side ='w':
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
+                        )
+                    elif not self.crossed_river(piece,r) and c % 2 != 0:
+                        errors.append(
+                            f'{piece} at ({r}, {c}) outside mobility region'
+                        )
         
         if len(self.board)!=10: 
             errors.append("Warning: 10 ranks Expected")
