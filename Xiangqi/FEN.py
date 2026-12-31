@@ -142,11 +142,11 @@ class FEN:
 
         if red_king is None :
             errors.append("Red king is missing!")
-            return errors
+            #return errors
 
         if black_king is None:
             errors.append("Black king is missing!")
-            return errors
+            #return errors
 
         if red_king and black_king:
             side = 'b' if self._is_red_top() else 'w'
