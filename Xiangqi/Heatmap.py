@@ -1,5 +1,4 @@
 from Xiangqi import *
-import pyffish
 
 def heatmap_onestep(engine,BASE_FEN_0,BASE_FEN_1,piece,NNUE=None):
 
@@ -47,6 +46,7 @@ def heatmap_onestep(engine,BASE_FEN_0,BASE_FEN_1,piece,NNUE=None):
 
 def heatmap(engine,BASE_FEN,piece):
 
+    import pyffish
     # heatmap[rank][file] # rank 0..9, file 0..8
 
     heatmap_data = [[0.0 for _ in range(9)] for _ in range(10)]
@@ -72,3 +72,28 @@ def heatmap(engine,BASE_FEN,piece):
             heatmap_data[rank][file] = v
           
     return heatmap_data
+
+def mobility_regime (piece):
+
+    # heatmap[rank][file] # rank 0..9, file 0..8
+
+    heatmap_data = [[0.0 for _ in range(9)] for _ in range(10)]
+
+    for rank in range(10):
+        for file in range(9):
+            fen=FEN(BLANK_FEN)
+            fen._to_matrix()
+
+            #r = 9 - rank
+
+            if fen.board[r][file]== '.':
+                fen.board[r][file]=piece
+
+                if fen.validate():
+                    heatmap_data[rank][file] = 1
+                else:
+                    heatmap_data[rank][file] = -1
+          
+    return heatmap_data
+
+     
