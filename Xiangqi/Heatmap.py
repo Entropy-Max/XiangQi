@@ -89,7 +89,7 @@ def mobility_regime (piece):
             if fen.board[rank][file]== '.':
                 fen.board[rank][file]=piece
 
-                if fen.validate():
+                if fen.validate(strict=False):
                     heatmap_data[rank][file] = 1
                 else:
                     heatmap_data[rank][file] = -1
