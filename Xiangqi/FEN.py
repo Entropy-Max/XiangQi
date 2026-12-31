@@ -230,11 +230,11 @@ class FEN:
 
             elif piece =='P':
                 for r, c in positions:
-                    if not 0 <= r <= 6 and side ='w':
+                    if not 0 <= r <= 6 and side == 'w':
                         errors.append(
                             f'{piece} at ({r}, {c}) outside mobility region'
                         )
-                    elif not 3 <= r <= 9 and side ='b':
+                    elif not 3 <= r <= 9 and side == 'b':
                         errors.append(
                             f'{piece} at ({r}, {c}) outside mobility region'
                         )
@@ -245,11 +245,11 @@ class FEN:
 
             elif piece == 'p':
                 for r, c in positions:
-                    if not 0 <= r <= 6 and side ='b':
+                    if not 0 <= r <= 6 and side == 'b':
                         errors.append(
                             f'{piece} at ({r}, {c}) outside mobility region'
                         )
-                    elif not 3 <= r <= 9 and side ='w':
+                    elif not 3 <= r <= 9 and side == 'w':
                         errors.append(
                             f'{piece} at ({r}, {c}) outside mobility region'
                         )
