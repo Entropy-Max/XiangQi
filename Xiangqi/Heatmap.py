@@ -73,30 +73,3 @@ def heatmap(engine,BASE_FEN,piece):
           
     return heatmap_data
 
-def mobility_regime (piece):
-
-    # heatmap[rank][file] # rank 0..9, file 0..8
-
-    heatmap_data = [[0.0 for _ in range(9)] for _ in range(10)]
-
-    for rank in range(10):
-        for file in range(9):
-            fen=FEN(BLANK_FEN)
-            fen._to_matrix()
-
-            #r = 9 - rank
-
-            if fen.board[rank][file]== '.':
-                fen.board[rank][file]=piece
-
-                errors = fen.validate(strict=False)
-                print(errors)
-                
-                if errors:
-                    heatmap_data[rank][file] = 1
-                else:
-                    heatmap_data[rank][file] = -1
-          
-    return heatmap_data
-
-     
