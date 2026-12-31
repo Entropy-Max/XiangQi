@@ -128,7 +128,7 @@ class FEN:
         
         return not own_side 
     
-    def validate(self):
+    def validate(self,strict=True):
 
         # handle with two perspectives 
         
@@ -148,8 +148,7 @@ class FEN:
             errors.append("Black king is missing!")
             #return errors
 
-        if red_king and black_king:
-            side = 'b' if self._is_red_top() else 'w'
+        side = 'b' if self._is_red_top() else 'w'
             
         # validate flying general
         
