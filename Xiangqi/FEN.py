@@ -98,7 +98,7 @@ class FEN:
         self.piece_counts = {}
         self.init_piece_counts()
 
-        errors = self.validate(strict=True)
+        errors = self.validate()
 
         if errors:
             print("Invalid board:")
@@ -138,24 +138,25 @@ class FEN:
         # Missing king has hihgest priority
         # Check whether both kings exist
 
-        if strict:
-            red_king = self.find_king('w')
-            black_king = self.find_king('b')
+        red_king = self.find_king('w')
+        black_king = self.find_king('b')
 
-            if red_king is None :
-                errors.append("Red king is missing!")
-                #return errors
+        if red_king is None :
+            errors.append("Red king is missing!")
+            return errors
 
-            if black_king is None:
-                errors.append("Black king is missing!")
-                #return errors
+        if black_king is None:
+            errors.append("Black king is missing!")
+            return errors
 
+        if red_king is not None and black_king is not None:
             side = 'b' if self._is_red_top() else 'w'
             
             # validate flying general
         
             if self.flying_general():
                 errors.append("Flying general!")
+                return errors
 
         # validate pieces numbers 
         
