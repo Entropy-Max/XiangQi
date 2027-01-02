@@ -332,7 +332,37 @@ class FEN:
                 self.pieces[cell].append((r,c))
                 count = self.piece_counts.get(cell, 0) + 1
                 self.piece_counts[cell] = count
-     
+
+    def get_piece_description(piece_count):
+
+        # Desired piece order
+        order = ["R", "N", "C", "P"]
+
+        cn_numbers = {
+            1: "单", 2: "双", 3: "三", 4: "四", 5: "五"
+        }
+
+        descriptions = []
+
+        for side in [True, False]:
+
+            side_text = ""
+
+            for piece in order:
+
+                key = piece if side else piece.lower()
+                count = piece_count.get(key, 0)
+
+                if count > 0:
+                    name = piece_map_etc[key]
+                    number = cn_numbers[count] if side else count
+
+                    side_text += number + name
+
+            descriptions.append(side_text)
+
+        return "对".join(descriptions)
+  
     def get_bucket(self):
 
         if self.turn_red:
