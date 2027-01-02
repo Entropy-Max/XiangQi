@@ -114,6 +114,8 @@ class FEN:
             print("Invalid board:")
             for error in errors:
                 print(error)
+        else:
+            print(get_piece_description())
     
     def __str__(self):
         return f"FEN(fen={self.fen})"
