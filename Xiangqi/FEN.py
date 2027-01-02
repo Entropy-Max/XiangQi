@@ -1,3 +1,6 @@
+from Xiangqi import common 
+from Xiangqi.common import piece_map_etc
+
 from PIL import Image, ImageDraw, ImageFont
 #from IPython.display import display
 import math
@@ -333,7 +336,7 @@ class FEN:
                 count = self.piece_counts.get(cell, 0) + 1
                 self.piece_counts[cell] = count
 
-    def get_piece_description(piece_count):
+    def get_piece_description(self):
 
         # Desired piece order
         order = ["R", "N", "C", "P"]
@@ -351,7 +354,7 @@ class FEN:
             for piece in order:
 
                 key = piece if side else piece.lower()
-                count = piece_count.get(key, 0)
+                count = self.piece_count.get(key, 0)
 
                 if count > 0:
                     name = piece_map_etc[key]
