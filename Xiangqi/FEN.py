@@ -354,7 +354,7 @@ class FEN:
             for piece in order:
 
                 key = piece if side else piece.lower()
-                count = self.piece_count.get(key, 0)
+                count = self.piece_counts.get(key, 0)
 
                 if count > 0:
                     name = piece_map_etc[key]
