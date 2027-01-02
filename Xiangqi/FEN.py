@@ -358,7 +358,7 @@ class FEN:
 
                 if count > 0:
                     name = piece_map_etc[key]
-                    number = cn_numbers[count] if side else count
+                    number = cn_numbers[count]
 
                     side_text += number + name
 
