@@ -115,7 +115,7 @@ class FEN:
             for error in errors:
                 print(error)
         else:
-            print(get_piece_description())
+            print(self.get_piece_description())
     
     def __str__(self):
         return f"FEN(fen={self.fen})"
